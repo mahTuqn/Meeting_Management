@@ -29,3 +29,22 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+# Meeting Management
+.env.*
+!.env.example
+**/vendor/
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/.phpunit.cache/
+*.log
+*.pem
+*.key
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db

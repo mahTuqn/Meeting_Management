@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",
+    "laravel.vscode-laravel",
+    "ms-azuretools.vscode-docker",
+    "esbenp.prettier-vscode",
+    "bierner.markdown-mermaid",
+    "hediet.vscode-drawio"
+  ]
+}

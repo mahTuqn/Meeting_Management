@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Meeting Management · Sprint 1",
+    "description": "Kiểm tra môi trường lập trình của Nhóm 2. Chỉ đọc dữ liệu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Kiểm tra kết nối MySQL",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Laravel kết nối được MySQL\", () => {",
+              "  pm.expect(body.status).to.eql(\"ok\");",
+              "  pm.expect(body.database).to.eql(\"connected\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Đối chiếu danh sách bảng theo ERD",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/schema"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Từ điển có 12 bảng, 124 cột và 20 khóa ngoại\", () => {",
+              "  pm.expect(body.data).to.have.lengthOf(12);",
+              "  pm.expect(new Set(body.data.map(t => t.table)).size).to.eql(12);",
+              "  pm.expect(body.data.reduce((s, t) => s + t.expected.columns, 0)).to.eql(124);",
+              "  pm.expect(body.data.reduce((s, t) => s + t.expected.foreign_keys, 0)).to.eql(20);",
+              "});",
+              "pm.test(\"Mỗi bảng có số liệu thực tế hoặc chưa được tạo\", () => {",
+              "  for (const t of body.data) {",
+              "    pm.expect(t).to.have.property(\"actual\");",
+              "    if (t.actual !== null) {",
+              "      pm.expect(t.actual.columns).to.be.above(0);",
+              "      pm.expect(t.actual.foreign_keys).to.be.at.least(0);",
+              "    }",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
