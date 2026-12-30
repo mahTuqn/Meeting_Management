@@ -12,7 +12,7 @@ class User extends Authenticatable
 
     protected $rememberTokenName = null;
 
-    protected $fillable = ['full_name', 'email', 'password', 'phone', 'avatar_url'];
+    protected $fillable = ['id', 'employee_code', 'full_name', 'email', 'password', 'phone', 'avatar_url', 'department_id'];
 
     protected $hidden = ['password'];
 
